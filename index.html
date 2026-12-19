@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Engineering Calculators — Pipe Schedule, Bolt Torque, ISO 286 Fits & Pump Power</title>
+  <meta name="description" content="Free online mechanical and piping engineering calculators. Instant ASME/KS pipe schedule & fluid velocity, metric bolt torque & tap drill, ISO 286 shaft/hole fit tolerances, and pump hydraulic power converter. Zero macros, zero signup.">
+  <meta name="keywords" content="pipe schedule calculator, fluid velocity calculator, metric bolt torque chart, tap drill size, ISO 286 fit tolerance calculator, H7 g6 tolerance, pump hydraulic power calculator, mechanical engineering tools">
+  <link rel="canonical" href="https://chang-gi-kim.github.io/engineering-tools/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Mechanical & Piping Engineering Calculators">
+  <meta property="og:description" content="4 instant browser-based calculators for engineers: Pipe Schedule/Velocity, Bolt Torque & Tap Drill, ISO 286 Fits, and Pump Power Converter.">
+  <meta property="og:url" content="https://chang-gi-kim.github.io/engineering-tools/">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Engineering Desk — Free Online Calculators",
+    "url": "https://chang-gi-kim.github.io/engineering-tools/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free online mechanical and piping engineering calculators covering ASME/KS pipe schedules, fluid velocity, metric bolt torque, ISO 286 fit tolerances, and pump hydraulic power."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What pipe velocity is recommended for water, steam, and gas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Typical preliminary design guidelines are: Water suction 0.9-1.5 m/s and discharge 1.5-3.0 m/s, Steam 20-40 m/s, and Compressed Gas/Air 10-20 m/s."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the formula for metric bolt tightening torque?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard engineering estimation uses T = K * F * d, where K is the friction factor (approx. 0.20 dry, 0.14 lubricated), F is target preload (~75% of proof load), and d is nominal diameter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is pump hydraulic power calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hydraulic power P (kW) = (Q * rho * g * H) / 3,600,000, where Q is flow in m3/h, rho is fluid density in kg/m3, g is 9.80665 m/s2, and H is head in meters. Shaft power divides by pump efficiency."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">ENG DESK</span>
+        <div>
+          <h1>Free Mechanical &amp; Piping Calculators</h1>
+          <p class="subtitle">ASME / ISO / KS preliminary sizing tools — runs 100% locally in your browser.</p>
+        </div>
+      </div>
+      <div class="header-cta">
+        <a class="btn btn-ghost" href="https://1057036401665.gumroad.com/l/qynjch" target="_blank" rel="noopener">Free 1-Page PDF ($0+)</a>
+        <a class="btn btn-primary" href="https://1057036401665.gumroad.com/l/tdtmj" target="_blank" rel="noopener">3-in-1 Bundle (-38%)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tab-nav" role="tablist" aria-label="Engineering Calculators">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-pipe" id="tab-pipe">
+        1. Pipe Schedule &amp; Velocity
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-bolt" id="tab-bolt">
+        2. Bolt Torque &amp; Tap Drill
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-fit" id="tab-fit">
+        3. ISO 286 Fit Tolerance
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-pump" id="tab-pump">
+        4. Pump Power &amp; Units
+      </button>
+    </nav>
+
+    <!-- 1. Pipe Schedule & Fluid Velocity -->
+    <section class="panel active" role="tabpanel" id="panel-pipe" aria-labelledby="tab-pipe">
+      <div class="panel-header">
+        <h2>ASME / KS Pipe Schedule &amp; Fluid Velocity Calculator</h2>
+        <p>Instant OD, wall thickness, inner diameter, and flow velocity check for preliminary piping sizing (DN15–DN600).</p>
+      </div>
+      <div class="calc-grid">
+        <div class="card form-card">
+          <div class="field">
+            <label for="pipe-dn">Nominal Pipe Size (DN / NPS)</label>
+            <select id="pipe-dn"></select>
+          </div>
+          <div class="field">
+            <label for="pipe-sch">Schedule</label>
+            <select id="pipe-sch">
+              <option value="10S">Sch 10S (Stainless / Thin Wall)</option>
+              <option value="40" selected>Sch 40 (STD Carbon / General)</option>
+              <option value="80">Sch 80 (XS High Pressure)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pipe-flow">Volumetric Flow Rate (m³/h)</label>
+            <input type="number" id="pipe-flow" value="25" min="0.01" step="0.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="pipe-fluid">Fluid Service (Velocity Guideline)</label>
+            <select id="pipe-fluid">
+              <option value="water_suction">Liquid — Pump Suction (0.9–1.5 m/s)</option>
+              <option value="water_discharge" selected>Liquid — Discharge / General (1.5–3.0 m/s)</option>
+              <option value="gas">Gas / Compressed Air (10–20 m/s)</option>
+              <option value="steam">Saturated Steam (20–40 m/s)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Outer Diameter (OD)</span>
+              <span class="metric-val" id="res-pipe-od">-</span>
+              <span class="metric-unit">mm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Wall Thickness (WT)</span>
+              <span class="metric-val" id="res-pipe-wt">-</span>
+              <span class="metric-unit">mm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Inner Diameter (ID)</span>
+              <span class="metric-val" id="res-pipe-id">-</span>
+              <span class="metric-unit">mm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Flow Area</span>
+              <span class="metric-val" id="res-pipe-area">-</span>
+              <span class="metric-unit">cm²</span>
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div>
+              <span class="highlight-label">Fluid Velocity</span>
+              <strong class="highlight-value" id="res-pipe-vel">- m/s</strong>
+            </div>
+            <span class="status-pill" id="res-pipe-status">OK</span>
+          </div>
+          <p class="note" id="res-pipe-note"></p>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Need this offline on your desk or in Excel?</strong>
+          <span>Download the printable 1-page Pipe Schedule PDF or Zero-Macro Excel Lite ($0+).</span>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-secondary" href="https://1057036401665.gumroad.com/l/qynjch" target="_blank" rel="noopener">Free PDF Cheat Sheet</a>
+          <a class="btn btn-primary" href="https://1057036401665.gumroad.com/l/vhqvg" target="_blank" rel="noopener">Free Excel Lite</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Metric Bolt Torque & Tap Drill -->
+    <section class="panel" role="tabpanel" id="panel-bolt" aria-labelledby="tab-bolt" hidden>
+      <div class="panel-header">
+        <h2>Metric Bolt Torque &amp; Tap Drill Lookup (ISO 898-1)</h2>
+        <p>Recommended tightening torque (dry &amp; lubricated), pitch, tap drill, and clearance hole for M3–M36 coarse threads.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="card form-card">
+          <div class="field">
+            <label for="bolt-size">Metric Thread Size (Coarse)</label>
+            <select id="bolt-size"></select>
+          </div>
+          <div class="field">
+            <label for="bolt-grade">Property Class (Strength Grade)</label>
+            <select id="bolt-grade">
+              <option value="8.8" selected>Class 8.8 (Standard Structural)</option>
+              <option value="10.9">Class 10.9 (High Strength)</option>
+              <option value="12.9">Class 12.9 (Alloy Steel / Socket Cap)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bolt-k">Thread Condition (Friction Factor K)</label>
+            <select id="bolt-k">
+              <option value="0.20" selected>Dry / As-received (K = 0.20)</option>
+              <option value="0.14">Lightly Lubricated / Oil (K = 0.14)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Thread Pitch</span>
+              <span class="metric-val" id="res-bolt-pitch">-</span>
+              <span class="metric-unit">mm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Tap Drill Size</span>
+              <span class="metric-val" id="res-bolt-tap">-</span>
+              <span class="metric-unit">mm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Clearance Hole (Med)</span>
+              <span class="metric-val" id="res-bolt-clear">-</span>
+              <span class="metric-unit">mm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Target Preload (~75% Proof)</span>
+              <span class="metric-val" id="res-bolt-preload">-</span>
+              <span class="metric-unit">kN</span>
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div>
+              <span class="highlight-label">Recommended Torque</span>
+              <strong class="highlight-value" id="res-bolt-torque">- N·m</strong>
+            </div>
+            <span class="status-pill ok" id="res-bolt-ftlb">- ft·lb</span>
+          </div>
+          <p class="note">Reference values use T = K · F · d at 75% of ISO 898-1 proof load. Always verify against critical joint specs.</p>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Want all 5 reference sheets in one print-ready pack?</strong>
+          <span>Pipe Schedule, Bolt Torque, ISO 286 Fits, Materials &amp; Units in EN + KR A4 PDFs.</span>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://1057036401665.gumroad.com/l/frkjs" target="_blank" rel="noopener">5-in-1 Cheat Sheets ($9)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ISO 286 Shaft/Hole Fit Tolerance -->
+    <section class="panel" role="tabpanel" id="panel-fit" aria-labelledby="tab-fit" hidden>
+      <div class="panel-header">
+        <h2>ISO 286 Shaft &amp; Hole Fit Tolerance Calculator</h2>
+        <p>Calculate exact upper/lower deviations (µm) and min/max clearance or interference for common mechanical fits (3–500 mm).</p>
+      </div>
+      <div class="calc-grid">
+        <div class="card form-card">
+          <div class="field">
+            <label for="fit-dia">Nominal Diameter (mm)</label>
+            <input type="number" id="fit-dia" value="25" min="3" max="500" step="1" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="fit-type">Fit Designation (Hole Basis)</label>
+            <select id="fit-type">
+              <option value="H7/g6" selected>H7/g6 — Sliding / Precision Clearance Fit</option>
+              <option value="H7/h6">H7/h6 — Locational Clearance Fit</option>
+              <option value="H7/k6">H7/k6 — Transition Fit (Light Key/Gear)</option>
+              <option value="H7/p6">H7/p6 — Heavy Press / Interference Fit</option>
+              <option value="H8/f7">H8/f7 — Loose Running Fit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Hole Limit (ES / EI)</span>
+              <span class="metric-val small" id="res-fit-hole">-</span>
+              <span class="metric-unit">µm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Shaft Limit (es / ei)</span>
+              <span class="metric-val small" id="res-fit-shaft">-</span>
+              <span class="metric-unit">µm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Max Clearance / Min Int.</span>
+              <span class="metric-val small" id="res-fit-max">-</span>
+              <span class="metric-unit">µm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Min Clearance / Max Int.</span>
+              <span class="metric-val small" id="res-fit-min">-</span>
+              <span class="metric-unit">µm</span>
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div>
+              <span class="highlight-label">Fit Result</span>
+              <strong class="highlight-value small-val" id="res-fit-summary">-</strong>
+            </div>
+            <span class="status-pill ok" id="res-fit-badge">CLEARANCE</span>
+          </div>
+          <p class="note">Values per ISO 286-2 standard tables for nominal sizes 3 mm to 500 mm (hole basis).</p>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Checking drawings before release?</strong>
+          <span>Get the 100-item DFM/DFA &amp; Tolerance Design Review Checklist Pack (Excel + Printable PDF).</span>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" id="cta-dfm-link" href="https://1057036401665.gumroad.com/" target="_blank" rel="noopener">DFM Checklist Pack ($5)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pump Hydraulic Power & Unit Converter -->
+    <section class="panel" role="tabpanel" id="panel-pump" aria-labelledby="tab-pump" hidden>
+      <div class="panel-header">
+        <h2>Pump Hydraulic Power &amp; Quick Unit Converter</h2>
+        <p>Estimate hydraulic power, shaft power, and convert flow (m³/h ↔ GPM ↔ L/min) and head/pressure (m ↔ bar ↔ psi).</p>
+      </div>
+      <div class="calc-grid">
+        <div class="card form-card">
+          <div class="field">
+            <label for="pump-flow">Flow Rate (m³/h)</label>
+            <input type="number" id="pump-flow" value="40" min="0.1" step="1" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="pump-head">Total Dynamic Head (m)</label>
+            <input type="number" id="pump-head" value="35" min="0.1" step="1" inputmode="decimal">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pump-sg">Specific Gravity (SG)</label>
+              <input type="number" id="pump-sg" value="1.0" min="0.1" step="0.05" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="pump-eff">Pump Efficiency (%)</label>
+              <input type="number" id="pump-eff" value="70" min="10" max="100" step="1" inputmode="decimal">
+            </div>
+          </div>
+        </div>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Flow (US GPM)</span>
+              <span class="metric-val" id="res-pump-gpm">-</span>
+              <span class="metric-unit">GPM</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Flow (L/min)</span>
+              <span class="metric-val" id="res-pump-lpm">-</span>
+              <span class="metric-unit">L/min</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Differential Pressure</span>
+              <span class="metric-val" id="res-pump-bar">-</span>
+              <span class="metric-unit">bar</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Differential Pressure</span>
+              <span class="metric-val" id="res-pump-psi">-</span>
+              <span class="metric-unit">psi</span>
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div>
+              <span class="highlight-label">Shaft Power Required (P_s)</span>
+              <strong class="highlight-value" id="res-pump-shaft">- kW</strong>
+            </div>
+            <span class="status-pill ok" id="res-pump-hyd">Hyd: - kW</span>
+          </div>
+          <p class="note" id="res-pump-hp"></p>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Need 10 engineering calculators with zero macros?</strong>
+          <span>Includes Pipe Sizing, Pump/NPSH, Bolt Torque, Beam Bending, Pressure Vessel, Tank Volume &amp; Unit Converter.</span>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://1057036401665.gumroad.com/l/ojkdmq" target="_blank" rel="noopener">Excel 10-in-1 ($19)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Product Ecosystem Section -->
+    <section class="ecosystem">
+      <h2>Downloadable Engineering Toolkits (Zero Macros • Instant Access)</h2>
+      <div class="eco-grid">
+        <a class="eco-card free" href="https://1057036401665.gumroad.com/l/qynjch" target="_blank" rel="noopener">
+          <span class="tag free-tag">FREE ($0+)</span>
+          <h3>Pipe Schedule Cheat Sheet</h3>
+          <p>1-Page printable A4 PDF (ASME/KS OD, WT, Sch 10S/40/80 &amp; velocity table).</p>
+        </a>
+        <a class="eco-card free" href="https://1057036401665.gumroad.com/l/vhqvg" target="_blank" rel="noopener">
+          <span class="tag free-tag">FREE ($0+)</span>
+          <h3>Pipe Sizing Excel Lite</h3>
+          <p>Zero-macro Excel calculator for quick OD/ID &amp; flow velocity checks.</p>
+        </a>
+        <a class="eco-card" id="eco-dfm-link" href="https://1057036401665.gumroad.com/" target="_blank" rel="noopener">
+          <span class="tag">$5</span>
+          <h3>DFM / DFA Checklist (100-Item)</h3>
+          <p>Interactive Excel + Printable PDF design review checklists (EN + KR).</p>
+        </a>
+        <a class="eco-card" href="https://1057036401665.gumroad.com/l/frkjs" target="_blank" rel="noopener">
+          <span class="tag">$9</span>
+          <h3>Engineering Cheat Sheets (5-in-1)</h3>
+          <p>Pipe, Bolt Torque, ISO 286, Materials &amp; Units in EN + KR A4 PDFs.</p>
+        </a>
+        <a class="eco-card" href="https://1057036401665.gumroad.com/l/ojkdmq" target="_blank" rel="noopener">
+          <span class="tag">$19</span>
+          <h3>Excel Calculator Pack (10-in-1)</h3>
+          <p>10 pure-formula sheets covering piping, pump/NPSH, beams, bolts &amp; tanks.</p>
+        </a>
+        <a class="eco-card" href="https://1057036401665.gumroad.com/l/sblstd" target="_blank" rel="noopener">
+          <span class="tag">$19+</span>
+          <h3>AutoCAD Pro LISP Toolkit</h3>
+          <p>24 production AutoLISP commands for broken font fix, BOM, plot &amp; cleanup.</p>
+        </a>
+      </div>
+      <div class="bundle-banner">
+        <div>
+          <strong>Complete Mechanical &amp; Piping Master Bundle (3-in-1)</strong>
+          <p>AutoCAD Pro LISP Toolkit + Excel 10-in-1 + Cheat Sheets 5-in-1 — Save 38% ($47 value).</p>
+        </div>
+        <a class="btn btn-primary" href="https://1057036401665.gumroad.com/l/tdtmj" target="_blank" rel="noopener">Get Bundle for $29</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Disclaimer:</strong> Reference calculations are provided for preliminary engineering estimates only. Verify final designs against applicable codes and project specifications.</p>
+      <p>
+        <a href="https://github.com/chang-gi-kim" target="_blank" rel="noopener">GitHub</a> •
+        <a href="https://github.com/chang-gi-kim/autocad-pro-lisp-toolkit" target="_blank" rel="noopener">Free AutoCAD Font Fixer</a> •
+        <a href="https://1057036401665.gumroad.com/l/tdtmj" target="_blank" rel="noopener">Gumroad Store</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
