@@ -13,6 +13,7 @@ Instant, browser-based reference calculators built for mechanical, piping, plant
 ## Free Offline Downloads & Pro Toolkits
 - **FREE ($0+) Pipe Schedule Cheat Sheet (1-Page PDF):** https://1057036401665.gumroad.com/l/qynjch
 - **FREE ($0+) Pipe Sizing Calculator (Excel Lite):** https://1057036401665.gumroad.com/l/vhqvg
+- **DFM/DFA Design Review Checklist Pack (100-Item Excel + Printable PDF, $5):** https://1057036401665.gumroad.com/l/pzknjl
 - **Engineering Desk Cheat Sheets (5-in-1 PDF, $9):** https://1057036401665.gumroad.com/l/frkjs
 - **Engineering Calculator Master Toolkit (10-in-1 Excel, $19):** https://1057036401665.gumroad.com/l/ojkdmq
 - **AutoCAD Pro LISP Toolkit (24 Commands, $19+):** https://1057036401665.gumroad.com/l/sblstd
